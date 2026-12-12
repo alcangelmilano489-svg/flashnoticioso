@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal informativo dedicado a Alfredo Maneiro.">
+    <title>Portal Informativo Alfredo Maneiro</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+    <header class="header-institucional">
+        <img class="header-logo" src="/assets/logo_siembra.jpeg" alt="44 años de su siembra">
+        <div class="header-contenido">
+            <div class="header-sub">Portal informativo</div>
+            <h1>Alfredo Maneiro</h1>
+            <p>30 de enero de 1937 | 24 de octubre de 1982</p>
+        </div>
+    </header>
+
+    <nav class="menu-navegacion" aria-label="Navegación principal">
+        <a href="#inicio" class="tab-activo" onclick="activarTab(this); navegarSeccion(''); return false;">Inicio</a>
+        <a href="#vida" onclick="activarTab(this); navegarSeccion('vida'); return false;">Vida</a>
+        <a href="#obra" onclick="activarTab(this); navegarSeccion('obra'); return false;">Obra</a>
+        <a href="#fotos" onclick="activarTab(this); navegarSeccion('fotos'); return false;">Fotos</a>
+        <a href="#videos" onclick="activarTab(this); navegarSeccion('videos'); return false;">Videos</a>
+        <a href="#contacto-seccion" onclick="activarTab(this); navegarSeccion('contacto-seccion'); return false;">Contacto</a>
+    </nav>
+
+    <div class="carrusel-container" aria-label="Archivo fotográfico">
+        <div class="carrusel-track">
+            <div class="foto-caja"><img src="/assets/neiro1.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro2.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro3.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro4.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro5.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro7.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro8.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/neiro1.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro2.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro3.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro4.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro5.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro7.jpeg" alt="Archivo fotográfico"></div>
+            <div class="foto-caja"><img src="/assets/maneiro8.jpeg" alt="Archivo fotográfico"></div>
+        </div>
+    </div>
+
+    <section id="vida" class="seccion-fija">
+        <div class="seccion-header"><h2>Vida de Alfredo Maneiro</h2></div>
+        <div id="contenido-vida" class="contenido-seccion" style="white-space:pre-wrap;">
+            <p><strong>Alfredo Maneiro González</strong> fue un político, filósofo y teórico venezolano, nacido en Caracas el 30 de enero de 1937 y fallecido el 24 de octubre de 1982.</p>
+            <p>Su pensamiento estuvo marcado por la búsqueda de nuevas formas de hacer política y por el análisis de la realidad social venezolana.</p>
+        </div>
+    </section>
+
+    <section id="obra" class="seccion-fija">
+        <div class="seccion-header"><h2>Obra</h2></div>
+        <div id="contenido-obra" class="contenido-seccion" style="white-space:pre-wrap;">
+            <p>Espacio dedicado al análisis y difusión de los aportes teóricos y políticos de Alfredo Maneiro.</p>
+        </div>
+    </section>
+
+    <section id="fotos" class="seccion-fija">
+        <div class="seccion-header"><h2>Fotos</h2></div>
+        <div id="galeria-fotos" class="galeria-fotos"></div>
+    </section>
+
+    <section id="videos" class="seccion-fija">
+        <div class="seccion-header"><h2>Videos</h2></div>
+        <div id="galeria-videos" class="galeria-videos"></div>
+    </section>
+
+    <section id="contacto-seccion" class="seccion-fija">
+        <div class="seccion-header"><h2>Contacto</h2></div>
+        <form id="form-contacto" onsubmit="enviarMensajeContacto(event)" class="form-contacto-grid">
+            <div class="form-fila">
+                <label for="contacto-nombre">Nombre:</label>
+                <input type="text" id="contacto-nombre" required placeholder="Tu nombre completo">
+            </div>
+            <div class="form-fila">
+                <label for="contacto-correo">Correo electrónico:</label>
+                <input type="email" id="contacto-correo" required placeholder="tucorreo@ejemplo.com">
+            </div>
+            <div class="form-fila">
+                <label for="contacto-mensaje">Mensaje:</label>
+                <textarea id="contacto-mensaje" required placeholder="Escribe tu mensaje aquí..."></textarea>
+            </div>
+            <button type="submit" class="btn-enviar-mensaje">Enviar mensaje</button>
+        </form>
+        <div id="mensaje-exito" class="mensaje-exito" style="display:none; color: green; margin-top: 10px;">¡Mensaje enviado con éxito!</div>
+    </section>
+
+    <main id="inicio" class="contenido-principal active">
+        <section class="seccion-publicaciones">
+            <h2>Publicaciones recientes</h2>
+            <p class="bienvenida">Espacio informativo y multimedia del portal.</p>
+            <hr class="divisor">
+            <div id="contenedor-noticias-admin">
+                <p class="mensaje-vacio">Cargando publicaciones...</p>
+            </div>
+            <section class="suscripcion-seccion" aria-labelledby="titulo-suscripcion">
+                <div class="suscripcion-texto">
+                    <h3 id="titulo-suscripcion">Suscríbete al portal</h3>
+                    <p>Suscriptores: <strong id="total-suscriptores">...</strong></p>
+                </div>
+                <form id="form-suscripcion" class="form-suscripcion">
+                    <label class="campo-oculto" for="sitio-web-suscripcion">Deja este campo vacío</label>
+                    <input id="sitio-web-suscripcion" name="sitio-web" type="text" tabindex="-1" autocomplete="off" class="campo-oculto" aria-hidden="true">
+                    <label class="campo-oculto" for="email-suscripcion">Correo electrónico</label>
+                    <input id="email-suscripcion" name="email" type="email" placeholder="Tu correo electrónico" autocomplete="email" maxlength="254" required>
+                    <button type="submit" class="btn-suscribir">Suscribirme</button>
+                </form>
+                <p class="nota-privacidad-suscripcion">Tu correo se guarda de forma privada.</p>
+                <p id="estado-suscripcion" class="estado-suscripcion" aria-live="polite"></p>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer-institucional">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p class="portal-nombre">Portal Informativo Alfredo Maneiro</p>
+                <p>&copy; 2026 Portal Informativo Alfredo Maneiro.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="/admin" class="btn-flotante-admin" title="Panel de administración" aria-label="Panel de administración">⚙</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- SCRIPT DE JAVASCRIPT -->
+    <script>
+        function navegarSeccion(hash) {
+            var secciones = document.querySelectorAll('.seccion-fija');
+            var mainContent = document.querySelector('.contenido-principal');
+            var carrusel = document.querySelector('.carrusel-container');
+            var seccionEncontrada = false;
+
+            secciones.forEach(function(s) {
+                if (s.id === hash) {
+                    s.classList.add('active');
+                    seccionEncontrada = true;
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+
+            if (!seccionEncontrada) {
+                if (mainContent) mainContent.classList.add('active');
+                if (carrusel) carrusel.style.display = 'block';
+            } else {
+                if (mainContent) mainContent.classList.remove('active');
+                if (carrusel) carrusel.style.display = 'none';
+            }
+
+            if (seccionEncontrada) {
+                var sec = document.getElementById(hash);
+                if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function activarTab(element) {
+            document.querySelectorAll('.menu-navegacion a').forEach(function(a) {
+                a.classList.remove('tab-activo');
+            });
+            element.classList.add('tab-activo');
+        }
+
+        var tiposReaccion = ['like', 'love', 'haha', 'wow', 'sad', 'angry'];
+        var emojisReaccion = { like: '👍', love: '❤️', haha: '😂', wow: '😮', sad: '😢', angry: '😡' };
+        var labelsReaccion = { like: 'Me gusta', love: 'Me encanta', haha: 'Me divierte', wow: 'Me sorprende', sad: 'Me entristece', angry: 'Me enoja' };
+
+        function cargarReacciones(postId) {
+            var key = 'post_' + postId + '_reacciones';
+            var defaults = {};
+            tiposReaccion.forEach(function(t) { defaults[t] = 0; });
+            defaults.userReaccion = null;
+            return Object.assign(defaults, JSON.parse(localStorage.getItem(key) || '{}'));
+        }
+
+        function guardarReacciones(postId, data) {
+            localStorage.setItem('post_' + postId + '_reacciones', JSON.stringify(data));
+        }
+
+        function toggleReaccion(postId, tipo) {
+            var data = cargarReacciones(postId);
+            if (data.userReaccion === tipo) {
+                data[tipo]--;
+                data.userReaccion = null;
+            } else {
+                if (data.userReaccion) data[data.userReaccion]--;
+                data[tipo]++;
+                data.userReaccion = tipo;
+            }
+            guardarReacciones(postId, data);
+            renderizarReacciones(postId);
+        }
+
+        function renderizarReacciones(postId) {
+            var data = cargarReacciones(postId);
+            var contenedor = document.getElementById('reacciones-' + postId);
+            if (!contenedor) return;
+
+            contenedor.innerHTML = tiposReaccion.map(function(tipo) {
+                var activa = data.userReaccion === tipo;
+                var clase = activa ? 'btn-reaccion activo' : 'btn-reaccion';
+                return '<button onclick="toggleReaccion(\'' + postId + '\', \'' + tipo + '\')" class="' + clase + '" title="' + labelsReaccion[tipo] + '">' +
+                    emojisReaccion[tipo] + ' ' + data[tipo] +
+                '</button>';
+            }).join('');
+        }
+
+        async function agregarComentario(postId) {
+            var input = document.getElementById('input-comentario-' + postId);
+            var texto = input.value.trim();
+            if (!texto || texto.length > 1000) {
+                alert("Escribe un comentario de hasta 1000 caracteres.");
+                return;
+            }
+
+            try {
+                var response = await fetch('/api/publicaciones/' + encodeURIComponent(postId) + '/comentarios', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ texto: texto })
+                });
+                var result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'No se pudo guardar el comentario.');
+                }
+                input.value = '';
+                await renderizarComentarios(postId);
+            } catch (error) {
+                alert(error.message || 'No se pudo guardar el comentario.');
+            }
+        }
+
+        async function renderizarComentarios(postId) {
+            var lista = document.getElementById('lista-comentarios-' + postId);
+            var spanContador = document.getElementById('num-comentarios-' + postId);
+            if (!lista) return;
+
+            try {
+                var response = await fetch('/api/publicaciones/' + encodeURIComponent(postId) + '/comentarios', { cache: 'no-store' });
+                var result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.error || 'Error al cargar comentarios.');
+                var comentarios = result.comentarios || [];
+                lista.innerHTML = comentarios.map(function(c) {
+                    var fecha = c.created_at ? new Date(c.created_at).toLocaleString() : '';
+                    return '<div class="comentario-item">' +
+                        '<strong>' + escaparHtml(c.nombre || 'Visitante') + '</strong>' +
+                        '<p>' + escaparHtml(c.texto) + '</p>' +
+                        '<small>' + escaparHtml(fecha) + '</small>' +
+                    '</div>';
+                }).join('');
+                if (spanContador) spanContador.textContent = comentarios.length;
+            } catch (error) {
+                lista.innerHTML = '<p class="estado-comentarios">No se pudieron cargar los comentarios.</p>';
+            }
+        }
+
+        async function actualizarTotalSuscriptores() {
+            var total = document.getElementById('total-suscriptores');
+            try {
+                var response = await fetch('/api/suscripciones/count', { cache: 'no-store' });
+                var result = await response.json();
+                if (!response.ok || !result.success) throw new Error('No se pudo cargar el total.');
+                total.textContent = Number(result.count).toLocaleString();
+            } catch (error) {
+                total.textContent = '—';
+            }
+        }
+
+        function iniciarSuscripciones() {
+            var form = document.getElementById('form-suscripcion');
+            if (!form) return;
+            actualizarTotalSuscriptores();
+
+            form.addEventListener('submit', async function(event) {
+                event.preventDefault();
+                var email = document.getElementById('email-suscripcion');
+                var trampa = document.getElementById('sitio-web-suscripcion');
+                var estado = document.getElementById('estado-suscripcion');
+                var boton = form.querySelector('button[type="submit"]');
+                if (trampa.value) return;
+                boton.disabled = true;
+                estado.textContent = 'Procesando suscripción...';
+
+                try {
+                    var response = await fetch('/api/suscripciones', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: email.value })
+                    });
+                    var result = await response.json();
+                    if (!response.ok || !result.success) throw new Error(result.error || 'No se pudo completar la suscripción.');
+                    estado.textContent = result.alreadySubscribed
+                        ? 'Este correo ya está suscrito.'
+                        : '¡Suscripción completada!';
+                    email.value = '';
+                    await actualizarTotalSuscriptores();
+                } catch (error) {
+                    estado.textContent = error.message || 'No se pudo completar la suscripción.';
+                } finally {
+                    boton.disabled = false;
+                }
+            });
+        }
+
+        function escaparHtml(valor) {
+            return String(valor == null ? '' : valor).replace(/[&<>"']/g, function(caracter) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[caracter];
+            });
+        }
+
+        function urlMultimedia(valor) {
+            try {
+                var url = new URL(valor, window.location.origin);
+                return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+            } catch (error) {
+                return '';
+            }
+        }
+
+        async function renderizarNoticias() {
+            var contenedor = document.getElementById('contenedor-noticias-admin');
+            if (!contenedor) return;
+
+            try {
+                var response = await fetch('/api/publicaciones?seccion=inicio', { cache: 'no-store' });
+                if (!response.ok) {
+                    throw new Error('No se pudieron cargar las publicaciones.');
+                }
+                var resultado = await response.json();
+                var noticiasAdmin = (resultado.success ? resultado.publicaciones : []).filter(function(publicacion) {
+                    return Boolean(
+                        (publicacion.titulo && publicacion.titulo.trim()) ||
+                        (publicacion.texto && publicacion.texto.trim()) ||
+                        publicacion.mediaUrl
+                    );
+                }).sort(function(a, b) {
+                    return new Date(b.fecha).getTime() - new Date(a.fecha).getTime();
+                });
+
+                if (!noticiasAdmin || noticiasAdmin.length === 0) {
+                    contenedor.innerHTML = '<p class="mensaje-vacio">No hay publicaciones recientes en este momento.</p>';
+                    return;
+                }
+
+                var htmlTotal = '';
+                for (var i = 0; i < noticiasAdmin.length; i++) {
+                    var n = noticiasAdmin[i];
+                    var tituloLimpio = 'post';
+                    if (n.titulo) {
+                        tituloLimpio = n.titulo.replace(/\s+/g, '_');
+                    }
+                    var postId = n.id || (tituloLimpio + '_' + i);
+                    var postIdSeguro = String(postId).replace(/[^a-zA-Z0-9_-]/g, '_');
+                    var tituloHtml = escaparHtml(n.titulo || '');
+                    var textoHtml = escaparHtml(n.texto || '');
+                    var mediaUrl = urlMultimedia(n.mediaUrl);
+                    var esVideo = n.mediaType === 'video' || /\.(mp4|m4v|mov|webm)(?:$|[?#])/i.test(mediaUrl);
+
+                    var html = '<div class="post-card">' +
+                        '<div class="post-header">' +
+                            '<span class="post-badge">' + (esVideo ? 'Video' : 'Publicación') + '</span>' +
+                            '<span class="post-date">' + escaparHtml(n.fecha || '') + '</span>' +
+                        '</div>' +
+                        '<h3>' + tituloHtml + '</h3>' +
+                        '<p class="post-texto">' + textoHtml + '</p>';
+
+                    if (mediaUrl && esVideo) {
+                        html += '<video src="' + escaparHtml(mediaUrl) + '" controls playsinline preload="metadata" class="post-media-video" style="width:100%; border-radius:8px; margin-top:10px;"></video>';
+                    } else if (mediaUrl && n.mediaType === 'image') {
+                        html += '<img src="' + escaparHtml(mediaUrl) + '" alt="' + tituloHtml + '" class="post-media-img" style="width:100%; border-radius:8px; margin-top:10px;">';
+                    }
+
+                    html += '<div id="reacciones-' + postIdSeguro + '" class="reacciones-container"></div>' +
+                            '<div class="seccion-comentarios-post">' +
+                                '<span class="label-comentarios">💬 <span id="num-comentarios-' + postIdSeguro + '">0</span> comentarios</span>' +
+                                '<div id="lista-comentarios-' + postIdSeguro + '" class="lista-comentarios"></div>' +
+                                '<div class="form-comentario">' +
+                                    '<input type="text" id="input-comentario-' + postIdSeguro + '" placeholder="Escribe un comentario..." class="input-comentario">' +
+                                    '<button onclick="agregarComentario(\'' + postIdSeguro + '\')" class="btn-comentar">Comentar</button>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                    htmlTotal += html;
+                }
+
+                contenedor.innerHTML = htmlTotal;
+
+                for (var j = 0; j < noticiasAdmin.length; j++) {
+                    var nItem = noticiasAdmin[j];
+                    var idItem = nItem.id || ('post_' + j);
+                    var idSeguro = String(idItem).replace(/[^a-zA-Z0-9_-]/g, '_');
+                    renderizarReacciones(idSeguro);
+                    renderizarComentarios(idSeguro);
+                }
+            } catch (error) {
+                console.error('Error al cargar publicaciones:', error);
+                contenedor.innerHTML = '<p class="mensaje-vacio" style="color: red;">Error al conectar con el servidor para cargar las publicaciones.</p>';
+            }
+        }
+
+        async function renderizarGaleria(seccion, idContenedor, tipo) {
+            var contenedor = document.getElementById(idContenedor);
+            if (!contenedor) return;
+
+            try {
+                var response = await fetch('/api/publicaciones?seccion=' + encodeURIComponent(seccion), { cache: 'no-store' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                var data = await response.json();
+                var publicaciones = data.success ? data.publicaciones : [];
+                if (!publicaciones.length) {
+                    contenedor.innerHTML = '<p class="mensaje-vacio">No hay contenido publicado todavía.</p>';
+                    return;
+                }
+
+                contenedor.innerHTML = publicaciones.map(function(publicacion) {
+                    var mediaUrl = urlMultimedia(publicacion.mediaUrl);
+                    if (!mediaUrl) return '';
+                    var titulo = escaparHtml(publicacion.titulo || '');
+                    if (tipo === 'video') {
+                        return '<div class="video-item"><video src="' + escaparHtml(mediaUrl) + '" controls preload="metadata"></video><small>' + titulo + '</small></div>';
+                        } else {
+                        return '<div class="foto-item"><img src="' + escaparHtml(mediaUrl) + '" alt="' + titulo + '"><small>' + titulo + '</small></div>';
+                        }
+                }).join('');
+            } catch (error) {
+                console.error('Error al cargar la galería:', error);
+                contenedor.innerHTML = '<p class="mensaje-vacio">No se pudo cargar el contenido.</p>';
+            }
+        }
+
+        function enviarMensajeContacto(event) {
+            event.preventDefault();
+            document.getElementById('mensaje-exito').style.display = 'block';
+            document.getElementById('form-contacto').reset();
+            setTimeout(function() {
+                document.getElementById('mensaje-exito').style.display = 'none';
+            }, 5000);
+        }
+
+        var realtimeActivo = false;
+
+        async function renderizarSeccionesEditoriales() {
+            try {
+                var response = await fetch('/api/secciones', { cache: 'no-store' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                var resultado = await response.json();
+                if (!resultado.success) throw new Error(resultado.error || 'Error al cargar las secciones.');
+
+                var contenido = resultado.secciones || {};
+                ['vida', 'obra'].forEach(function(seccion) {
+                    var destino = document.getElementById('contenido-' + seccion);
+                    var texto = contenido[seccion];
+                    if (destino && typeof texto === 'string') {
+                        destino.textContent = texto.trim() ? texto : 'Aún no hay contenido publicado.';
+                    }
+                });
+            } catch (error) {
+                console.error('No se pudo cargar el contenido editorial:', error);
+            }
+        }
+
+        function actualizarContenidoPublico() {
+            renderizarSeccionesEditoriales();
+            renderizarNoticias();
+            renderizarGaleria('fotos', 'galeria-fotos', 'image');
+            renderizarGaleria('videos', 'galeria-videos', 'video');
+        }
+
+        function actualizarComentariosPublicos() {
+            document.querySelectorAll('.lista-comentarios[id]').forEach(function(lista) {
+                var prefijo = 'lista-comentarios-';
+                if (lista.id.indexOf(prefijo) === 0) {
+                    renderizarComentarios(lista.id.slice(prefijo.length));
+                }
+            });
+        }
+
+        async function iniciarRealtime() {
+            try {
+                var respuesta = await fetch('/api/public-config', { cache: 'no-store' });
+                var config = await respuesta.json();
+                if (!respuesta.ok || !config.realtimeEnabled || !window.supabase) return;
+
+                var clienteRealtime = window.supabase.createClient(
+                    config.supabaseUrl,
+                    config.supabaseAnonKey
+                );
+                clienteRealtime
+                    .channel('publicaciones-en-vivo')
+                    .on('postgres_changes', {
+                        event: '*',
+                        schema: 'public',
+                        table: 'publicaciones'
+                    }, actualizarContenidoPublico)
+                    .on('postgres_changes', {
+                        event: '*',
+                        schema: 'public',
+                        table: 'comentarios'
+                    }, actualizarComentariosPublicos)
+                    .on('postgres_changes', {
+                        event: '*',
+                        schema: 'public',
+                        table: 'contenido_secciones'
+                    }, renderizarSeccionesEditoriales)
+                    .subscribe(function(estado) {
+                        realtimeActivo = estado === 'SUBSCRIBED';
+                    });
+            } catch (error) {
+                console.warn('Realtime no está disponible; se usará la actualización periódica.', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarContenidoPublico();
+            iniciarSuscripciones();
+            iniciarRealtime();
+            window.setInterval(function() {
+                if (document.visibilityState === 'visible' && !realtimeActivo) {
+                    actualizarContenidoPublico();
+                }
+            }, 15000);
+        });
+    </script>
+</body>
+</html>
